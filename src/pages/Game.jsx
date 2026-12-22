@@ -11,37 +11,49 @@ export const Game = () => {
   const [round, setRound] = useState(null);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(90);
+  const [isBlocked, setIsBlocked] = useState(false);
 
   const handleReady = () => {
     setScore(0);
     setTimeLeft(60);
     setGameStatus(true);
     setRound(generateDobble());
+    setIsBlocked(false);
   };
 
   useEffect(() => {
-  if (!gameStatus || timeLeft <= 0) return;
+    if (!isBlocked) return;
 
-  const timer = setTimeout(() => {
-    setTimeLeft((prevTime) => prevTime - 1);
+    const unblockTimer = setTimeout(() => {
+      setIsBlocked(false);
+    }, 1000);
+  }, [isBlocked]);
 
-    if (timeLeft === 1) {
-      setGameStatus(false);
-    }
-  }, 1000);
+  useEffect(() => {
+    if (!gameStatus || timeLeft <= 0) return;
 
-  return () => clearTimeout(timer);
-}, [gameStatus, timeLeft]);
+    const timer = setTimeout(() => {
+      setTimeLeft((prevTime) => prevTime - 1);
+
+      if (timeLeft === 1) {
+        setGameStatus(false);
+      }
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [gameStatus, timeLeft]);
 
   // Handle the selection of a symbol
   const handleSelect = (selectedSymbol) => {
-    if (gameStatus !== true && timeLeft === 0) return;
+    if (isBlocked || gameStatus !== true && timeLeft === 0) return;
 
     const isCorrect = round.mainBuild.includes(selectedSymbol) && round.playerBuild.includes(selectedSymbol);
     
     if (isCorrect) {
       setScore((prevScore) => prevScore + 1);
       setRound(generateDobble());
+    } else {
+      setIsBlocked(true);
     }
   }
 
@@ -53,6 +65,7 @@ export const Game = () => {
     <div className="game">
       {gameStatus ? (
         <div className="game-zone">
+          {isBlocked && <p className="blocked-message">Incorrect! Please wait...</p>}
           <Card symbols={round.mainBuild} onSelect={handleSelect} />
           you have {score} points and {timeLeft} seconds left!
           <Card symbols={round.playerBuild} onSelect={handleSelect} />

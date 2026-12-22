@@ -29,8 +29,8 @@ export const Menu = () => {
             name="name"
             required
             value={name}
-            minlength={3}
-            maxlength={20}
+            minLength={3}
+            maxLength={20}
             onChange={(e) => setName(e.target.value)}
           />
 
@@ -41,8 +41,8 @@ export const Menu = () => {
             name="room"
             required
             value={room}
-            minlength={4}
-            maxlength={6}
+            minLength={4}
+            maxLength={6}
             onChange={(e) => setRoom(e.target.value)}
           />
 
