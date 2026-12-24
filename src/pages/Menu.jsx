@@ -18,11 +18,12 @@ export const Menu = () => {
   return (
     <div className="menu">
       <h1>Dobble Game</h1>
-      <p>Welcome to the Dobble Game! Fill the form below to get started.</p>
+      <p className="welcome-text">Welcome to the Dobble Game! Fill the form below to get started.</p>
 
       <div className="menu-form">
         <form onSubmit={handleSubmit}>
           <label htmlFor="name">Enter your name:</label>
+
           <input
             type="text"
             id="name"
@@ -35,6 +36,7 @@ export const Menu = () => {
           />
 
           <label htmlFor="room">Enter your room:</label>
+
           <input
             type="text"
             id="room"
@@ -46,7 +48,7 @@ export const Menu = () => {
             onChange={(e) => setRoom(e.target.value)}
           />
 
-          <button type="submit">Start Playing</button>
+          <button className="menu-btn" type="submit">Start Playing</button>
         </form>
       </div>
 

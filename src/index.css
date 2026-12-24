@@ -1,0 +1,251 @@
+
+/* ===== GLOBAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --mint: #b4d7cd;
+    --orange: #f47321;
+    --orange-dark: #db5e12;
+    --white: #fffdf9;
+    --dark: #344b45;
+    --shadow: 0 10px 30px rgba(52, 75, 69, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background: var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    padding: 20px;
+}
+
+/* ===== MENU ===== */
+
+.menu {
+    width: 100%;
+    max-width: 320px;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 24px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu::before {
+    content: "";
+    position: absolute;
+    top: -55px;
+    right: -55px;
+    width: 130px;
+    height: 130px;
+    background: var(--mint);
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.menu h1,
+.game h1 {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--orange);
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.welcome-text {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #71817b;
+    margin-bottom: 30px;
+}
+
+/* ===== FORM ===== */
+
+.menu-form {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid #e4eee9;
+    border-radius: 10px;
+    background: #f5faf7;
+    color: var(--dark);
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--orange);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(244, 115, 33, 0.12);
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.menu-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--orange);
+    color: white;
+    font-size: 17px;
+    box-shadow: 0 5px 0 var(--orange-dark);
+}
+
+.menu-btn:hover {
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+}
+
+.menu-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+/* ===== MENU INFO ===== */
+
+.menu-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #71817b;
+    padding-top: 20px;
+    border-top: 1px solid #e8efeb;
+}
+
+.menu-info strong {
+    color: var(--orange);
+}
+
+/* ===== GAME ===== */
+
+.game {
+    width: 100%;
+    max-width: 700px;
+    min-height: 450px;
+    padding: 30px;
+    background: var(--white);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.game-header {
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.game-header p {
+    color: #71817b;
+    line-height: 1.6;
+}
+
+.game-header button {
+    background: var(--orange);
+    color: white;
+    padding: 14px 40px;
+    border-radius: 12px;
+    font-size: 18px;
+    box-shadow: 0 5px 0 var(--orange-dark);
+}
+
+.game-header button:hover {
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== GAME ZONE ===== */
+
+.game-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.game-zone > p:not(.blocked-message) {
+    font-weight: 700;
+}
+
+.blocked-message {
+    color: #e74c3c;
+    font-weight: 700;
+    text-align: center;
+    animation: shake 0.3s ease;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .game {
+        padding: 20px 12px;
+    }
+
+    .menu {
+        padding: 25px 20px;
+    }
+}
