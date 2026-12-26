@@ -1,10 +1,19 @@
-export const Card = ({ symbols, onSelect }) => {
+export const Card = ({
+    symbols,
+    onSelect,
+    type = "main"
+}) => {
     return (
-        <div className="card">
+        <div className={`card card--${type}`}>
             {symbols.map((symbol, index) => (
-                <div key={index} className="symbol" onClick={() => onSelect(symbol)}>
+                <button
+                    key={index}
+                    type="button"
+                    className="symbol"
+                    onClick={() => onSelect(symbol)}
+                >
                     {symbol}
-                </div>
+                </button>
             ))}
         </div>
     );
