@@ -63,4 +63,4 @@ src/
 └── main.jsx                # entry point
 ```
 
-## Demo [https://dobble-eight.vercel.app/]
+## [Demo] (https://dobble-eight.vercel.app/)
